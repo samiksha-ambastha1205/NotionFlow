@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-canvas-light dark:bg-canvas-dark text-ink-light dark:text-ink-dark font-body antialiased;
+    /* Faint paper grain so flat panels read as washi paper, not flat UI */
+    background-image:
+      radial-gradient(rgba(44,42,32,0.035) 0.6px, transparent 0.6px),
+      radial-gradient(rgba(44,42,32,0.025) 0.6px, transparent 0.6px);
+    background-size: 3px 3px, 5px 5px;
+    background-position: 0 0, 1.5px 1.5px;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(rgba(238,232,214,0.03) 0.6px, transparent 0.6px),
+      radial-gradient(rgba(238,232,214,0.02) 0.6px, transparent 0.6px);
+    background-size: 3px 3px, 5px 5px;
+    background-position: 0 0, 1.5px 1.5px;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+  ::selection {
+    @apply bg-accent/20;
+  }
+  *:focus-visible {
+    outline: 2px solid #4F7A5B;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-torii px-4 py-2.5 text-sm font-medium text-white shadow-soft transition hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark px-4 py-2.5 text-sm font-medium text-ink-light dark:text-ink-dark transition hover:bg-accent-soft dark:hover:bg-accent/10 active:scale-[0.98];
+  }
+  .input-field {
+    @apply w-full rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark px-3.5 py-2.5 text-sm text-ink-light dark:text-ink-dark placeholder:text-muted-light dark:placeholder:text-muted-dark focus:border-accent focus:ring-2 focus:ring-accent/20 transition outline-none;
+  }
+  .card {
+    @apply rounded-2xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-paper;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-border-light dark:bg-border-dark rounded-lg;
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    background-size: 500px 100%;
+    @apply animate-shimmer;
+  }
+  /* Small brush-stroke underline used as a section eyebrow / divider */
+  .brush-underline {
+    position: relative;
+  }
+  .brush-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 6px;
+    background: currentColor;
+    opacity: 0.25;
+    border-radius: 999px;
+    transform: scaleX(0.9) rotate(-0.4deg);
+  }
+}

@@ -1,0 +1,96 @@
+// NotionFlow — Prisma schema
+// Design notes:
+//  - Pages are self-referential (parentId -> Page) to support nested pages.
+//  - Archiving is modeled as a status flag + timestamp on Page rather than a
+//    separate ArchivedPage table. A separate table would require moving rows
+//    (and their children) between tables on every archive/restore, which
+//    breaks foreign keys from Favorites and child Pages. A status enum keeps
+//    the row - and its relations - stable and is the pattern Notion-likes
+//    actually use in production.
+//  - Favorites is a join table between User and Page so a page can be
+//    favorited independently per-user.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PageStatus {
+  ACTIVE
+  ARCHIVED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  avatarColor  String   @default("#6366F1")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workspaces Workspace[]
+  pages      Page[]
+  favorites  Favorite[]
+
+  @@index([email])
+}
+
+model Workspace {
+  id        String   @id @default(uuid())
+  name      String
+  emoji     String   @default("🗂️")
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  pages Page[]
+
+  @@index([ownerId])
+}
+
+model Page {
+  id          String     @id @default(uuid())
+  title       String
+  content     String     @default("")
+  icon        String     @default("📄")
+  status      PageStatus @default(ACTIVE)
+  workspaceId String
+  authorId    String
+  parentId    String?
+  archivedAt  DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  parent   Page?  @relation("PageHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children Page[] @relation("PageHierarchy")
+
+  favorites Favorite[]
+
+  @@index([workspaceId])
+  @@index([authorId])
+  @@index([parentId])
+  @@index([status])
+  @@index([title])
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  pageId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  page Page @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pageId])
+  @@index([userId])
+}
