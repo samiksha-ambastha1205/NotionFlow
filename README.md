@@ -1,6 +1,7 @@
 # NotionFlow
 
 A modern personal workspace application where notes live in **workspaces** and **nested pages**. Built as a full-stack, production-shaped project: typed end to end, cleanly layered on the backend, and designed to feel like a small SaaS product rather than a CRUD demo.
+TRY IT ON : https://notionflow-7x6m.onrender.com/
 
 > **Design inspiration:** Linear, Arc Browser, Craft Docs — soft neutral surfaces, an indigo accent, rounded cards, and light/dark mode throughout.
 
@@ -234,10 +235,12 @@ npm run dev                # starts on http://localhost:5173
 ---
 
 ## 9. Screenshots
+<img width="1897" height="907" alt="image" src="https://github.com/user-attachments/assets/62f0505e-466f-4411-9cf3-ed0a3f739fd4" />
+<img width="1918" height="907" alt="image" src="https://github.com/user-attachments/assets/266ab58b-e60e-4647-83cd-79a0f13fbc04" />
+<img width="1896" height="902" alt="image" src="https://github.com/user-attachments/assets/b2640c9c-15a7-4287-8c95-375e325ce954" />
 
-> _Add screenshots of the landing page, dashboard, and page editor here before publishing to a portfolio._
 
-`docs/screenshot-landing.png` · `docs/screenshot-dashboard.png` · `docs/screenshot-editor.png`
+
 
 ---
 
